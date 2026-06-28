@@ -1,0 +1,20 @@
+(input (cons a (cons b (cons c nil))))
+
+(exec 0
+   (, (input $lst))
+   (, (rev_working $lst nil))
+)
+
+(exec 2
+   (, (rev_working (cons $h $t) $acc))
+   (O (+ (rev_working $t (cons $h $acc)))
+      (- (rev_working (cons $h $t) $acc))
+   )
+)
+
+(exec 1
+   (, (rev_working nil $result))
+   (O (+ (reversed $result))
+      (- (rev_working nil $result))
+   )
+)

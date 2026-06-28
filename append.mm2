@@ -1,0 +1,35 @@
+(list1 (cons a (cons b (cons c nil))))
+(list2 (cons x (cons y nil)))
+
+(exec 0
+   (, (list1 $l1))
+   (, (app_rev_working $l1 nil))
+)
+
+(exec 2
+   (, (app_rev_working (cons $h $t) $acc))
+   (O (+ (app_rev_working $t (cons $h $acc)))
+      (- (app_rev_working (cons $h $t) $acc))
+   )
+)
+
+(exec 1
+   (, (app_rev_working nil $rev1) (list2 $l2))
+   (O (+ (app_fold_working $rev1 $l2))
+      (- (app_rev_working nil $rev1))
+   )
+)
+
+(exec 4
+   (, (app_fold_working (cons $h $t) $acc))
+   (O (+ (app_fold_working $t (cons $h $acc)))
+      (- (app_fold_working (cons $h $t) $acc))
+   )
+)
+
+(exec 3
+   (, (app_fold_working nil $result))
+   (O (+ (appended $result))
+      (- (app_fold_working nil $result))
+   )
+)

@@ -1,0 +1,20 @@
+(input (cons a (cons b (cons c nil))))
+
+(exec 0
+   (, (input $lst))
+   (, (working $lst Z))
+)
+
+(exec 2
+   (, (working (cons $h $t) $acc))
+   (O (+ (working $t (S $acc)))
+      (- (working (cons $h $t) $acc))
+   )
+)
+
+(exec 1
+   (, (working nil $n))
+   (O (+ (length $n))
+      (- (working nil $n))
+   )
+)

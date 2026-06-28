@@ -1,0 +1,27 @@
+(member_target b)
+(input (cons a (cons b (cons c nil))))
+
+(exec 0
+   (, (input $lst))
+   (, (mem_working $lst))
+)
+
+(exec 0
+   (, (member_target $x) (mem_working (cons $x $t)))
+   (O (+ (found $x))
+      (- (member_target $x))
+      (- (mem_working (cons $x $t)))
+   )
+)
+
+(exec 1
+   (, (member_target $y) (mem_working (cons $h $t)))
+   (O (+ (mem_working $t))
+      (- (mem_working (cons $h $t)))
+   )
+)
+
+(exec 2
+   (, (mem_working nil) (member_target $z))
+   (, (not_found $z))
+)
